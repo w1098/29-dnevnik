@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11131b">
+<meta name="description" content="29 DNEVNIK — личный школьный дневник">
+<title>29 DNEVNIK</title>
+<style>
+:root{color-scheme:dark;--bg:#10121a;--panel:#191c27;--panel2:#222635;--line:#303548;--text:#f4f5fb;--muted:#9ba2b5;--purple:#a995ff;--blue:#8dc8ff;--green:#83d9ae;--yellow:#f0ca83;--red:#ff929d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#292344 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1080px;margin:auto;padding:26px 22px 100px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#b6a4ff,#7160c8);display:grid;place-items:center;color:#151322;font-weight:900;font-size:19px;box-shadow:0 8px 28px #8e7ae344}.brand h1{font-size:20px;letter-spacing:.07em;margin:0}.brand small{color:var(--muted);font-size:10px;letter-spacing:.16em}.today{color:var(--muted);font-size:13px;text-align:right}.tabs{display:flex;gap:7px;overflow:auto;padding:5px;margin:0 0 22px;background:#171a24;border:1px solid var(--line);border-radius:16px;scrollbar-width:none}.tabs button{white-space:nowrap;border:0;color:var(--muted);background:transparent;padding:11px 15px;border-radius:11px}.tabs button.active{background:#39324f;color:#e8e1ff}.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.card{background:linear-gradient(145deg,#1c202c,#181b25);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 12px 35px #0002}.card h2,.card h3{margin:0 0 14px}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}.hero{background:linear-gradient(120deg,#292441,#1c2030 70%);border-color:#494064}.hero h2{font-size:29px;margin:5px 0}.hero p{margin:0;color:#b9bbcc}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:15px}.stat{background:#ffffff09;border:1px solid #ffffff10;border-radius:15px;padding:14px}.stat strong{font-size:26px;display:block}.stat span{font-size:12px;color:var(--muted)}.timer{margin-top:16px}.timer-status{color:var(--purple);font-size:11px;font-weight:800;letter-spacing:.13em}.count{font-size:clamp(34px,7vw,52px);font-weight:750;letter-spacing:.03em;font-variant-numeric:tabular-nums;margin:5px 0}.timer-sub{color:var(--muted)}.progress{height:7px;background:#ffffff18;border-radius:10px;overflow:hidden;margin-top:15px}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#9e8aff,#83c9ff);width:0}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.section-head h2{margin:0;font-size:23px}.btn{border:1px solid #51466f;background:#39304f;color:#eee9ff;padding:10px 14px;border-radius:12px;font-weight:650}.btn.secondary{background:#242938;border-color:var(--line);color:var(--text)}.btn.danger{background:#3a252d;border-color:#69404a;color:#ffc2c9}.btn.small{padding:7px 10px;font-size:12px}.muted{color:var(--muted)}.lesson-list,.task-list,.event-list{display:grid;gap:9px}.lesson{display:grid;grid-template-columns:105px 1fr auto;gap:12px;align-items:center;padding:13px;background:#ffffff07;border:1px solid #ffffff0d;border-radius:14px}.lesson-time{font-variant-numeric:tabular-nums;color:#c5b9ff;font-weight:700;font-size:13px}.lesson-name{font-weight:650}.lesson-room{font-size:12px;color:var(--muted)}.lesson-actions{display:flex;gap:5px}.day-picker{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}.day-picker button{border:1px solid var(--line);background:#202432;color:var(--muted);padding:9px 13px;border-radius:11px}.day-picker button.active{background:#39324f;color:#eee7ff;border-color:#67578e}.task,.event{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:14px;background:#ffffff07;border:1px solid #ffffff0d}.task input[type=checkbox]{accent-color:#a995ff;width:18px;height:18px;margin-top:3px}.task-main{flex:1;min-width:0}.task-title{font-weight:650}.task.done .task-title{text-decoration:line-through;color:#8990a2}.task-meta,.event-meta{color:var(--muted);font-size:12px;margin-top:3px}.task-actions{display:flex;gap:5px}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px}.filters{display:flex;gap:7px;margin-bottom:14px}.filters button{background:#202432;border:1px solid var(--line);color:var(--muted);padding:7px 11px;border-radius:10px}.filters button.active{color:#eee7ff;background:#39324f}.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.calendar-head strong{font-size:18px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal-label,.cal-day{padding:8px 2px;text-align:center}.cal-label{font-size:11px;color:var(--muted)}.cal-day{min-height:58px;background:#ffffff06;border:1px solid transparent;border-radius:11px;color:var(--text);position:relative}.cal-day.muted-day{opacity:.3}.cal-day.today{border-color:var(--purple);background:#a995ff18}.cal-day.selected{background:#514477}.cal-day.has-event:after{content:"";position:absolute;bottom:6px;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:var(--green)}.modal-backdrop{display:none;position:fixed;inset:0;background:#05060acc;z-index:10;align-items:center;justify-content:center;padding:16px}.modal-backdrop.open{display:flex}.modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:#1a1e2a;border:1px solid var(--line);border-radius:20px;padding:21px;box-shadow:0 25px 80px #0009}.modal h2{margin:0 0 16px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field select,.field textarea{width:100%;background:#10131c;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px;outline:none}.field textarea{min-height:80px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.notice{font-size:12px;color:var(--muted);margin-top:14px}.footer{text-align:center;color:#72798b;font-size:11px;margin-top:30px}
+@media(max-width:720px){.app{padding:18px 14px 100px}.grid{grid-template-columns:1fr}.top{align-items:flex-start}.today{max-width:130px}.tabs{position:sticky;top:5px;z-index:4}.tabs button{padding:10px 12px}.lesson{grid-template-columns:82px 1fr}.lesson-actions{grid-column:2}.lesson-time{font-size:12px}.card{padding:16px}.section-head h2{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brand"><div class="logo">29</div><div><h1>29 DNEVNIK</h1><small>МОЙ ЛИЧНЫЙ ШКОЛЬНЫЙ ДНЕВНИК</small></div></div>
+  <div class="today" id="todayLabel"></div>
+</header>
+<nav class="tabs" aria-label="Основная навигация">
+  <button class="active" data-view="home">⌂ Главная</button>
+  <button data-view="schedule">▤ Расписание</button>
+  <button data-view="tasks">✓ Домашние задания</button>
+  <button data-view="calendar">▦ Календарь</button>
+  <button data-view="history">☑ Выполнено</button>
+</nav>
+
+<section class="view active" id="home">
+  <div class="grid">
+    <div>
+      <div class="card hero">
+        <div class="eyebrow" id="homeDate"></div>
+        <h2>Привет! ✨</h2><p>Твой день — под твоим контролем.</p>
+        <div class="stats">
+          <div class="stat"><strong id="lessonCount">0</strong><span>Уроков сегодня</span></div>
+          <div class="stat"><strong id="taskCount">0</strong><span>Активных заданий</span></div>
+        </div>
+      </div>
+      <div class="card timer">
+        <div class="eyebrow">SMART SCHOOL TIMER</div>
+        <div class="timer-status" id="timerStatus">ЗАГРУЗКА</div>
+        <div class="count" id="timerCount">00:00:00</div>
+        <div class="timer-sub" id="timerSub">Определяем расписание…</div>
+        <div class="progress"><i id="timerProgress"></i></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-head"><h2>На сегодня</h2><button class="btn small secondary" data-go="schedule">Расписание</button></div>
+      <div id="todayLessons" class="lesson-list"></div>
+      <div class="section-head" style="margin-top:22px"><h3>Ближайшие события</h3><button class="btn small secondary" data-go="calendar">Календарь</button></div>
+      <div id="upcomingEvents" class="event-list"></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="schedule">
+  <div class="section-head"><h2>Расписание</h2><button class="btn" id="addLesson">＋ Добавить урок</button></div>
+  <div class="day-picker" id="dayPicker"></div>
+  <div class="card"><div class="lesson-list" id="lessonList"></div></div>
+</section>
+
+<section class="view" id="tasks">
+  <div class="section-head"><h2>Домашние задания</h2><button class="btn" id="addTask">＋ Добавить ДЗ</button></div>
+  <div class="filters" id="taskFilters"><button class="active" data-filter="active">Активные</button><button data-filter="all">Все</button><button data-filter="done">Выполненные</button></div>
+  <div class="task-list" id="taskList"></div>
+</section>
+
+<section class="view" id="calendar">
+  <div class="section-head"><h2>Календарь</h2><button class="btn" id="addEvent">＋ Событие</button></div>
+  <div class="card">
+    <div class="calendar-head"><button class="btn small secondary" id="prevMonth">←</button><strong id="monthLabel"></strong><button class="btn small secondary" id="nextMonth">→</button></div>
+    <div class="calendar" id="calendarGrid"></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="section-head"><h3 id="selectedDateLabel">События</h3></div><div id="dayEvents" class="event-list"></div></div>
+</section>
+
+<section class="view" id="history">
+  <div class="section-head"><h2>Выполненные задания</h2></div>
+  <div class="task-list" id="historyList"></div>
+</section>
+<div class="footer">29 DNEVNIK · ТВОЙ ЛИЧНЫЙ ОРГАНАЙЗЕР</div>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true"><div id="modalContent"></div></div></div>
+<script>
+const DAYS=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+const DAY_KEYS=['sun','mon','tue','wed','thu','fri','sat'];
+const DAY_NAMES=['Пн','Вт','Ср','Чт','Пт'];
+const initialSchedule={
+ mon:[['09:00','09:45','РоВ 8А','407'],['09:55','10:40','Русский язык','407'],['11:00','11:45','Иностранный (английский) язык','305'],['12:05','12:50','География','404'],['13:00','13:45','История','321а'],['13:55','14:40','Литература','407'],['14:45','15:30','Информатика','421'],['15:35','16:20','Алгебра','302']],
+ tue:[['09:00','09:45','Русский язык','407'],['09:55','10:40','Алгебра','302'],['11:00','11:45','Литература','407'],['12:05','12:50','Иностранный (английский) язык','305'],['13:00','13:45','Геометрия','302'],['13:55','14:40','Физическая культура','214']],
+ wed:[['09:00','09:45','Физическая культура','214'],['09:55','10:40','Химия','423'],['11:00','11:45','Музыка','307'],['12:05','12:50','Биология','423'],['13:00','13:45','Основы безопасности и защиты Родины','136'],['13:55','14:40','История','321а'],['14:45','15:30','Алгебра','302']],
+ thu:[['09:00','09:45','География','404'],['09:55','10:40','История','321а'],['11:00','11:45','Вероятность и статистика','221'],['12:05','12:50','Труд (технология)','107'],['13:00','13:45','Физика','321'],['13:55','14:40','Геометрия','302']],
+ fri:[['09:00','09:45','Русский язык','407'],['09:55','10:40','Функциональная грамотность','407'],['11:00','11:45','Проектная и исследовательская деятельность','321а'],['12:05','12:50','Иностранный (английский) язык','305'],['13:00','13:45','Химия','423'],['13:55','14:40','Физика','321'],['14:45','15:30','Биология','423']],
+ sat:[],sun:[]
+};
+const clone=x=>JSON.parse(JSON.stringify(x));
+function load(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
+let schedule=load('d29_schedule',initialSchedule);
+let tasks=load('d29_tasks',[]);
+let events=load('d29_events',[]);
+let selectedDay='mon',taskFilter='active';
+const today=new Date();let calYear=today.getFullYear(),calMonth=today.getMonth(),selectedDate=iso(today);
+function save(){localStorage.setItem('d29_schedule',JSON.stringify(schedule));localStorage.setItem('d29_tasks',JSON.stringify(tasks));localStorage.setItem('d29_events',JSON.stringify(events))}
+function iso(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function parseTime(t){const [h,m]=t.split(':').map(Number);return h*60+m}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtDate(d){return new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(d)}
+function dayKey(d=new Date()){return DAY_KEYS[d.getDay()]}
+function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===name));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));if(name==='calendar')renderCalendar()}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
+function renderHeader(){const d=new Date();document.getElementById('todayLabel').textContent=fmtDate(d);document.getElementById('homeDate').textContent=fmtDate(d).toUpperCase()}
+function lessonObj(a){return {start:a[0],end:a[1],subject:a[2],room:a[3]}}
+function renderDayPicker(){const el=document.getElementById('dayPicker');el.innerHTML=DAY_NAMES.map((n,i)=>`<button data-day="${DAY_KEYS[i+1]}" class="${selectedDay===DAY_KEYS[i+1]?'active':''}">${n}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{selectedDay=b.dataset.day;renderSchedule()})}
+function lessonMarkup(l,i){return `<div class="lesson"><div class="lesson-time">${escapeHTML(l.start)}–${escapeHTML(l.end)}</div><div><div class="lesson-name">${escapeHTML(l.subject)}</div><div class="lesson-room">Кабинет ${escapeHTML(l.room||'—')}</div></div><div class="lesson-actions"><button class="btn small secondary" data-edit-lesson="${i}">Изменить</button><button class="btn small danger" data-del-lesson="${i}">×</button></div></div>`}
+function renderSchedule(){renderDayPicker();const arr=schedule[selectedDay]||[];document.getElementById('lessonList').innerHTML=arr.length?arr.map((a,i)=>lessonMarkup(lessonObj(a),i)).join(''):'<div class="empty">На этот день уроков нет.</div>';document.querySelectorAll('[data-edit-lesson]').forEach(b=>b.onclick=()=>lessonForm(+b.dataset.editLesson));document.querySelectorAll('[data-del-lesson]').forEach(b=>b.onclick=()=>{if(confirm('Удалить этот урок?')){arr.splice(+b.dataset.delLesson,1);arr.sort((a,b)=>parseTime(a[0])-parseTime(b[0]));save();renderSchedule();updateAll()}})}
+function modal(title,body){document.getElementById('modalContent').innerHTML=`<h2>${title}</h2>${body}`;document.getElementById('modalBackdrop').classList.add('open')}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('open')}
+document.getElementById('modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});
+function lessonForm(index=null){const arr=schedule[selectedDay]||[];const old=index===null?['09:00','09:45','','']:arr[index];modal(index===null?'Добавить урок':'Изменить урок',`<form id="lessonForm"><div class="field"><label>Предмет</label><input name="subject" required value="${escapeHTML(old[2])}" placeholder="Например, Математика"></div><div class="field"><label>Кабинет</label><input name="room" value="${escapeHTML(old[3])}" placeholder="Например, 302"></div><div class="field"><label>Начало</label><input name="start" type="time" required value="${old[0]}"></div><div class="field"><label>Окончание</label><input name="end" type="time" required value="${old[1]}"></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelModal">Отмена</button><button class="btn">Сохранить</button></div></form>`);document.getElementById('cancelModal').onclick=closeModal;document.getElementById('lessonForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),a=[f.get('start'),f.get('end'),f.get('subject').trim(),f.get('room').trim()];if(parseTime(a[1])<=parseTime(a[0]))return alert('Время окончания должно быть позже начала.');if(index===null)arr.push(a);else arr[index]=a;arr.sort((x,y)=>parseTime(x[0])-parseTime(y[0]));schedule[selectedDay]=arr;save();closeModal();renderSchedule();updateAll()}}
+document.getElementById('addLesson').onclick=()=>lessonForm();
+
+function taskForm(id=null){const old=tasks.find(t=>t.id===id)||{subject:'',description:'',due:''};modal(id?'Изменить задание':'Новое домашнее задание',`<form id="taskForm"><div class="field"><label>Предмет</label><input name="subject" required value="${escapeHTML(old.subject)}" placeholder="Например, Алгебра"></div><div class="field"><label>Задание</label><textarea name="description" required placeholder="Что нужно сделать?">${escapeHTML(old.description)}</textarea></div><div class="field"><label>Срок сдачи</label><input name="due" type="date" value="${old.due||''}"></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelModal">Отмена</button><button class="btn">Сохранить</button></div></form>`);document.getElementById('cancelModal').onclick=closeModal;document.getElementById('taskForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),data={subject:f.get('subject').trim(),description:f.get('description').trim(),due:f.get('due')};if(id)Object.assign(tasks.find(t=>t.id===id),data);else tasks.push({id:crypto.randomUUID(),...data,done:false,created:iso(new Date())});save();closeModal();renderTasks();updateAll()}}
+document.getElementById('addTask').onclick=()=>taskForm();
+document.querySelectorAll('#taskFilters button').forEach(b=>b.onclick=()=>{taskFilter=b.dataset.filter;document.querySelectorAll('#taskFilters button').forEach(x=>x.classList.toggle('active',x===b));renderTasks()});
+function taskCard(t){return `<div class="task ${t.done?'done':''}"><input type="checkbox" data-toggle-task="${t.id}" ${t.done?'checked':''} aria-label="Отметить выполненным"><div class="task-main"><div class="task-title">${escapeHTML(t.subject)}</div><div>${escapeHTML(t.description)}</div><div class="task-meta">${t.due?'Сдать: '+new Date(t.due+'T12:00:00').toLocaleDateString('ru-RU'):'Без срока'}${t.done&&t.completed?' · Выполнено: '+new Date(t.completed+'T12:00:00').toLocaleDateString('ru-RU'):''}</div></div><div class="task-actions"><button class="btn small secondary" data-edit-task="${t.id}">✎</button><button class="btn small danger" data-del-task="${t.id}">×</button></div></div>`}
+function wireTaskCards(){document.querySelectorAll('[data-toggle-task]').forEach(x=>x.onchange=()=>{const t=tasks.find(t=>t.id===x.dataset.toggleTask);t.done=x.checked;t.completed=x.checked?iso(new Date()):null;save();renderTasks();updateAll()});document.querySelectorAll('[data-edit-task]').forEach(x=>x.onclick=()=>taskForm(x.dataset.editTask));document.querySelectorAll('[data-del-task]').forEach(x=>x.onclick=()=>{if(confirm('Удалить задание?')){tasks=tasks.filter(t=>t.id!==x.dataset.delTask);save();renderTasks();updateAll()}})}
+function renderTasks(){let list=tasks.filter(t=>taskFilter==='all'||(taskFilter==='done'?t.done:!t.done));list.sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));document.getElementById('taskList').innerHTML=list.length?list.map(taskCard).join(''):'<div class="empty">Здесь пока пусто. Добавь первое домашнее задание! ✨</div>';wireTaskCards();document.getElementById('historyList').innerHTML=tasks.filter(t=>t.done).length?tasks.filter(t=>t.done).map(taskCard).join(''):'<div class="empty">Выполненные задания появятся здесь.</div>';wireTaskCards()}
+
+function eventForm(id=null,date=selectedDate){const old=events.find(e=>e.id===id)||{title:'',type:'Контрольная',subject:'',date,description:''};modal(id?'Изменить событие':'Новое событие',`<form id="eventForm"><div class="field"><label>Название</label><input name="title" required value="${escapeHTML(old.title)}" placeholder="Например, Контрольная работа"></div><div class="field"><label>Тип события</label><select name="type">${['Контрольная','Проверочная','Событие','Другое'].map(x=>`<option ${old.type===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label>Предмет (необязательно)</label><input name="subject" value="${escapeHTML(old.subject)}"></div><div class="field"><label>Дата</label><input name="date" type="date" required value="${old.date}"></div><div class="field"><label>Описание</label><textarea name="description">${escapeHTML(old.description)}</textarea></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelModal">Отмена</button><button class="btn">Сохранить</button></div></form>`);document.getElementById('cancelModal').onclick=closeModal;document.getElementById('eventForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),data={title:f.get('title').trim(),type:f.get('type'),subject:f.get('subject').trim(),date:f.get('date'),description:f.get('description').trim()};if(id)Object.assign(events.find(x=>x.id===id),data);else events.push({id:crypto.randomUUID(),...data});save();selectedDate=data.date;calYear=+data.date.slice(0,4);calMonth=+data.date.slice(5,7)-1;closeModal();renderCalendar();updateAll()}}
+document.getElementById('addEvent').onclick=()=>eventForm(null,selectedDate);
+function renderCalendar(){const first=new Date(calYear,calMonth,1),start=(first.getDay()+6)%7,days=new Date(calYear,calMonth+1,0).getDate(),prevDays=new Date(calYear,calMonth,0).getDate();document.getElementById('monthLabel').textContent=first.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});let cells='ПнВтСрЧтПтСбВс'.split(/(?=.)/).map(x=>`<div class="cal-label">${x}</div>`).join('');for(let i=0;i<42;i++){let day,month=calMonth,year=calYear,muted=false;if(i<start){day=prevDays-start+i+1;month--;muted=true}else if(i>=start+days){day=i-start-days+1;month++;muted=true}else day=i-start+1;if(month<0){month=11;year--}if(month>11){month=0;year++}const date=`${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`,has=events.some(e=>e.date===date);cells+=`<button class="cal-day ${muted?'muted-day':''} ${date===iso(new Date())?'today':''} ${date===selectedDate?'selected':''} ${has?'has-event':''}" data-date="${date}">${day}</button>`}document.getElementById('calendarGrid').innerHTML=cells;document.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{selectedDate=b.dataset.date;renderCalendar()});document.getElementById('selectedDateLabel').textContent=new Date(selectedDate+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});const dayEvents=events.filter(e=>e.date===selectedDate);document.getElementById('dayEvents').innerHTML=dayEvents.length?dayEvents.map(e=>`<div class="event"><div class="task-main"><b>${escapeHTML(e.title)}</b><div class="event-meta">${escapeHTML(e.type)}${e.subject?' · '+escapeHTML(e.subject):''}</div><div>${escapeHTML(e.description)}</div></div><div class="task-actions"><button class="btn small secondary" data-edit-event="${e.id}">✎</button><button class="btn small danger" data-del-event="${e.id}">×</button></div></div>`).join(''):'<div class="empty">На эту дату событий нет.</div>';document.querySelectorAll('[data-edit-event]').forEach(b=>b.onclick=()=>eventForm(b.dataset.editEvent));document.querySelectorAll('[data-del-event]').forEach(b=>b.onclick=()=>{if(confirm('Удалить событие?')){events=events.filter(e=>e.id!==b.dataset.delEvent);save();renderCalendar();updateAll()}})}
+document.getElementById('prevMonth').onclick=()=>{calMonth--;if(calMonth<0){calMonth=11;calYear--}renderCalendar()};document.getElementById('nextMonth').onclick=()=>{calMonth++;if(calMonth>11){calMonth=0;calYear++}renderCalendar()};
+
+function renderHomeLessons(){const d=new Date(),key=dayKey(d),arr=schedule[key]||[];document.getElementById('lessonCount').textContent=arr.length;document.getElementById('taskCount').textContent=tasks.filter(t=>!t.done).length;document.getElementById('todayLessons').innerHTML=arr.length?arr.map((a,i)=>{const l=lessonObj(a);return `<div class="lesson"><div class="lesson-time">${l.start}–${l.end}</div><div><div class="lesson-name">${escapeHTML(l.subject)}</div><div class="lesson-room">Кабинет ${escapeHTML(l.room)}</div></div></div>`}).join(''):'<div class="empty">Сегодня уроков нет. Хорошего отдыха! 🌿</div>';const upcoming=events.filter(e=>e.date>=iso(d)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);document.getElementById('upcomingEvents').innerHTML=upcoming.length?upcoming.map(e=>`<div class="event"><div class="task-main"><b>${escapeHTML(e.title)}</b><div class="event-meta">${new Date(e.date+'T12:00:00').toLocaleDateString('ru-RU')} · ${escapeHTML(e.type)} ${e.subject?'· '+escapeHTML(e.subject):''}</div></div></div>`).join(''):'<div class="muted">Предстоящих событий пока нет.</div>'}
+function timerTick(){const now=new Date(),key=dayKey(now),arr=(schedule[key]||[]).map(lessonObj).sort((a,b)=>parseTime(a.start)-parseTime(b.start));const status=document.getElementById('timerStatus'),count=document.getElementById('timerCount'),sub=document.getElementById('timerSub'),bar=document.getElementById('timerProgress');const minute=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;let state='';let target=0,total=0,label='';if(!arr.length){status.textContent=(key==='sat'||key==='sun')?'ВЫХОДНОЙ':'НЕТ УРОКОВ';count.textContent='—';sub.textContent=(key==='sat'||key==='sun')?'Сегодня уроков нет. Хорошего отдыха!':'На сегодня расписание не заполнено.';bar.style.width='0';return}
+let current=arr.find(l=>minute>=parseTime(l.start)&&minute<parseTime(l.end));let next=arr.find(l=>minute<parseTime(l.start));
+if(current){state='УРОК ИДЁТ';target=parseTime(current.end);total=parseTime(current.end)-parseTime(current.start);label=`До конца урока · ${current.subject} · кабинет ${current.room}`;const elapsed=minute-parseTime(current.start);bar.style.width=Math.max(0,Math.min(100,elapsed/total*100))+'%'}
+else if(next){if(!arr.some(l=>minute>=parseTime(l.start)&&minute<parseTime(l.end))){state=minute<parseTime(arr[0].start)?'ДО НАЧАЛА УРОКОВ':'ПЕРЕМЕНА';target=parseTime(next.start);label=`${minute<parseTime(arr[0].start)?'Следующий урок':'До конца перемены'} · ${next.subject} · кабинет ${next.room}`;const previous=[...arr].reverse().find(l=>parseTime(l.end)<=minute);const from=previous?parseTime(previous.end):minute;total=Math.max(1,target-from);bar.style.width=Math.max(0,Math.min(100,(minute-from)/total*100))+'%'}}
+else{status.textContent='УЧЕБНЫЙ ДЕНЬ ОКОНЧЕН 🎉';count.textContent='';sub.textContent='Все уроки на сегодня закончились. Теперь можно отдыхать!';bar.style.width='100%';return}
+const seconds=Math.max(0,Math.floor((target-minute)*60));const hh=String(Math.floor(seconds/3600)).padStart(2,'0'),mm=String(Math.floor(seconds%3600/60)).padStart(2,'0'),ss=String(seconds%60).padStart(2,'0');status.textContent=state;count.textContent=`${hh}:${mm}:${ss}`;sub.textContent=label}
+function updateAll(){renderHeader();renderHomeLessons();timerTick()}
+renderSchedule();renderTasks();renderCalendar();updateAll();setInterval(()=>{timerTick();const now=new Date();if(now.getSeconds()===0)updateAll()},1000);
+</script>
+</body>
+</html>
